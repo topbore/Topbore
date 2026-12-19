@@ -1,131 +1,198 @@
 
-const items=[
-['Velocity Pink','volleyball-01.webp'],['Shadow Teal','volleyball-02.webp'],['Blue Impact','volleyball-03.webp'],['Volt Strike','volleyball-04.webp'],['Net Series','volleyball-05.webp'],['Pulse Red','volleyball-06.webp'],['Thermo Motion','volleyball-07.webp'],['Skyline','volleyball-08.webp'],['Neon Edge','volleyball-09.webp']
-];
+const collections = {
+  'Volleyballs': [
+    ['Velocity Pink','volleyball-01.webp','VOLLEYBALL'],
+    ['Shadow Teal','volleyball-02.webp','VOLLEYBALL'],
+    ['Blue Impact','volleyball-03.webp','VOLLEYBALL'],
+    ['Volt Strike','volleyball-04.webp','VOLLEYBALL'],
+    ['Net Series','volleyball-05.webp','VOLLEYBALL'],
+    ['Pulse Red','volleyball-06.webp','VOLLEYBALL'],
+    ['Thermo Motion','volleyball-07.webp','VOLLEYBALL'],
+    ['Skyline','volleyball-08.webp','VOLLEYBALL'],
+    ['Neon Edge','volleyball-09.webp','VOLLEYBALL']
+  ],
+
+  'Futsal Balls': [
+    ['Futsal Design 01','futsal-01.web.png','FUTSAL'],
+    ['Futsal Design 02','futsal-02.web.png','FUTSAL'],
+    ['Futsal Design 03','futsal-03.web.png','FUTSAL'],
+    ['Futsal Design 04','futsal-04.web.png','FUTSAL'],
+    ['Futsal Design 05','futsal-05.web.png','FUTSAL'],
+    ['Futsal Design 06','futsal-06.web.png','FUTSAL']
+  ]
+};
 
 const heroSlides=Array.from({length:9},(_,i)=>`hero-ball-${String(i+1).padStart(2,'0')}.png`);
 
+let items=collections['Volleyballs'];
 let cart=[],current=0,activeCategory='Volleyballs',slide=2;
-const $=s=>document.querySelector(s), grid=$('#productsGrid'), panel=$('#collectionPanel');
+
+const $=s=>document.querySelector(s);
+const grid=$('#productsGrid'),panel=$('#collectionPanel');
 
 function notify(t){
-const el=$('#toast');
-el.textContent=t;
-el.classList.add('show');
-setTimeout(()=>el.classList.remove('show'),2100);
+  const el=$('#toast');
+  el.textContent=t;
+  el.classList.add('show');
+  setTimeout(()=>el.classList.remove('show'),2100);
 }
 
 function renderProducts(){
-grid.innerHTML=items.map((p,i)=>`<article class="product-card"><button class="photo" data-view="${i}"><img src="${p[1]}" alt="TOPBORE ${p[0]} volleyball"><span>VIEW PRODUCT ↗</span></button><div class="product-info"><div><small>VOLLEYBALL / ${String(i+1).padStart(2,'0')}</small><h3>${p[0]}</h3></div><button class="plus" data-add="${i}" aria-label="Add ${p[0]}">+</button></div></article>`).join('');
+  grid.innerHTML=items.map((p,i)=>`
+    <article class="product-card">
+      <button class="photo" data-view="${i}">
+        <img src="${p[1]}" alt="TOPBORE ${p[0]} ${p[2]}">
+        <span>VIEW PRODUCT ↗</span>
+      </button>
+      <div class="product-info">
+        <div>
+          <small>${p[2]} / ${String(i+1).padStart(2,'0')}</small>
+          <h3>${p[0]}</h3>
+        </div>
+        <button class="plus" data-add="${i}" aria-label="Add ${p[0]}">+</button>
+      </div>
+    </article>
+  `).join('');
 }
 
 function openCategory(name){
-activeCategory=name;
-panel.hidden=false;
-$('#collectionTitle').textContent=name.toUpperCase();
-$('#collectionEyebrow').textContent=name.toUpperCase()+' / TOPBORE COLLECTION';
-const isVolley=name==='Volleyballs';
-grid.hidden=!isVolley;
-$('#emptyCategory').hidden=isVolley;
-if(isVolley)renderProducts();
-panel.scrollIntoView({behavior:'smooth',block:'start'});
+  activeCategory=name;
+  items=collections[name] || [];
+
+  panel.hidden=false;
+  $('#collectionTitle').textContent=name.toUpperCase();
+  $('#collectionEyebrow').textContent=name.toUpperCase()+' / TOPBORE COLLECTION';
+
+  const hasProducts=items.length>0;
+  grid.hidden=!hasProducts;
+  $('#emptyCategory').hidden=hasProducts;
+
+  if(hasProducts)renderProducts();
+
+  panel.scrollIntoView({behavior:'smooth',block:'start'});
 }
 
-document.querySelectorAll('[data-category]').forEach(b=>b.addEventListener('click',()=>openCategory(b.dataset.category)));
+document.querySelectorAll('[data-category]').forEach(b=>
+  b.addEventListener('click',()=>openCategory(b.dataset.category))
+);
 
 $('#backCategories').onclick=()=>{
-panel.hidden=true;
-$('#products').scrollIntoView({behavior:'smooth'});
+  panel.hidden=true;
+  $('#products').scrollIntoView({behavior:'smooth'});
 };
 
 function drawCart(){
-$('#count').textContent=cart.length;
-$('#cartItems').innerHTML=cart.length?cart.map((p,i)=>`<div class="cart-row"><img src="${p[1]}" alt=""><div><strong>${p[0]}</strong><small>VOLLEYBALL / TOPBORE</small></div><button class="remove" data-remove="${i}">×</button></div>`).join(''):'<p class="note">Your enquiry list is empty. Add products to get started.</p>';
+  $('#count').textContent=cart.length;
+
+  $('#cartItems').innerHTML=cart.length
+    ?cart.map((p,i)=>`
+      <div class="cart-row">
+        <img src="${p[1]}" alt="">
+        <div>
+          <strong>${p[0]}</strong>
+          <small>${p[2]} / TOPBORE</small>
+        </div>
+        <button class="remove" data-remove="${i}">×</button>
+      </div>
+    `).join('')
+    :'<p class="note">Your enquiry list is empty. Add products to get started.</p>';
 }
 
 function openDrawer(){
-$('#drawer').classList.add('open');
-$('#scrim').classList.add('open');
+  $('#drawer').classList.add('open');
+  $('#scrim').classList.add('open');
 }
 
 function closeDrawer(){
-$('#drawer').classList.remove('open');
-$('#scrim').classList.remove('open');
+  $('#drawer').classList.remove('open');
+  $('#scrim').classList.remove('open');
 }
 
 function add(i){
-cart.push(items[i]);
-drawCart();
-openDrawer();
-notify(items[i][0]+' added to enquiry');
+  cart.push(items[i]);
+  drawCart();
+  openDrawer();
+  notify(items[i][0]+' added to enquiry');
 }
 
 function show(i){
-current=i;
-$('#modalImg').src=items[i][1];
-$('#modalName').textContent=items[i][0];
-$('#modalCode').textContent='VOLLEYBALL / '+String(i+1).padStart(2,'0');
-$('#modal').classList.add('open');
+  current=i;
+  $('#modalImg').src=items[i][1];
+  $('#modalName').textContent=items[i][0];
+  $('#modalCode').textContent=items[i][2]+' / '+String(i+1).padStart(2,'0');
+  $('#modal').classList.add('open');
 }
 
 grid.addEventListener('click',e=>{
-const v=e.target.closest('[data-view]'),a=e.target.closest('[data-add]');
-if(v)show(+v.dataset.view);
-if(a)add(+a.dataset.add);
+  const v=e.target.closest('[data-view]');
+  const a=e.target.closest('[data-add]');
+
+  if(v)show(+v.dataset.view);
+  if(a)add(+a.dataset.add);
 });
 
 $('#modalAdd').onclick=()=>{
-$('#modal').classList.remove('open');
-add(current);
+  $('#modal').classList.remove('open');
+  add(current);
 };
 
-document.querySelectorAll('[data-close]').forEach(x=>x.onclick=()=>$('#modal').classList.remove('open'));
+document.querySelectorAll('[data-close]').forEach(x=>
+  x.onclick=()=>$('#modal').classList.remove('open')
+);
 
 $('#openCart').onclick=openDrawer;
 $('#closeDrawer').onclick=closeDrawer;
 $('#scrim').onclick=closeDrawer;
 
 $('#cartItems').onclick=e=>{
-const b=e.target.closest('[data-remove]');
-if(b){
-cart.splice(+b.dataset.remove,1);
-drawCart();
-}
+  const b=e.target.closest('[data-remove]');
+  if(b){
+    cart.splice(+b.dataset.remove,1);
+    drawCart();
+  }
 };
 
 $('#sendOrder').onclick=()=>{
-if(!cart.length){
-notify('Add a product to your enquiry first');
-return;
-}
-const list=cart.map((p,i)=>`${i+1}. ${p[0]}`).join('\n');
-const note=$('#notes').value.trim();
-const msg=`Hello TOPBORE, I would like to enquire about:\n\n${list}\n\n${note?'Requirements: '+note+'\n\n':''}Please share pricing, specifications and order details.`;
-window.open('https://wa.me/923707261160?text='+encodeURIComponent(msg),'_blank','noopener');
+  if(!cart.length){
+    notify('Add a product to your enquiry first');
+    return;
+  }
+
+  const list=cart.map((p,i)=>`${i+1}. ${p[0]} (${p[2]})`).join('\n');
+  const note=$('#notes').value.trim();
+
+  const msg=`Hello TOPBORE, I would like to enquire about:\n\n${list}\n\n${note?'Requirements: '+note+'\n\n':''}Please share pricing, specifications and order details.`;
+
+  window.open('https://wa.me/923707261160?text='+encodeURIComponent(msg),'_blank','noopener');
 };
 
 $('.menu').onclick=()=>$('#nav').classList.toggle('open');
-$('#nav').querySelectorAll('a').forEach(a=>a.onclick=()=>$('#nav').classList.remove('open'));
+
+$('#nav').querySelectorAll('a').forEach(a=>
+  a.onclick=()=>$('#nav').classList.remove('open')
+);
 
 $('#year').textContent=new Date().getFullYear();
 
 function nextHero(){
-const img=$('#heroBall');
-if(!img)return;
-slide=(slide+1)%heroSlides.length;
-img.classList.add('changing');
-setTimeout(()=>{
-img.src=heroSlides[slide];
-img.onload=()=>img.classList.remove('changing');
-},420);
+  const img=$('#heroBall');
+  if(!img)return;
+
+  slide=(slide+1)%heroSlides.length;
+  img.classList.add('changing');
+
+  setTimeout(()=>{
+    img.src=heroSlides[slide];
+    img.onload=()=>img.classList.remove('changing');
+  },420);
 }
 
 setInterval(nextHero,4200);
 
 document.addEventListener('keydown',e=>{
-if(e.key==='Escape'){
-$('#modal').classList.remove('open');
-closeDrawer();
-$('#nav').classList.remove('open');
-}
+  if(e.key==='Escape'){
+    $('#modal').classList.remove('open');
+    closeDrawer();
+    $('#nav').classList.remove('open');
+  }
 });
