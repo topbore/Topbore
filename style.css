@@ -88,3 +88,15 @@
 .email-order:hover{background:var(--lime)!important;color:#111!important}
 @media(max-width:1000px){.home-categories{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:650px){.home-categories{grid-template-columns:repeat(2,minmax(0,1fr))}.home-categories button{min-height:205px}.hero-slides{height:260px}.hero-visual{min-height:280px}}
+
+/* Category and image placeholder refinements */
+.home-categories{grid-template-columns:repeat(4,minmax(0,1fr))}
+.home-categories button{min-height:245px}
+.category-placeholder{display:block;position:absolute;inset:46px 14px 38px;border:1px dashed #12b8ed35;background:linear-gradient(145deg,#ffffff03,#12b8ed05);pointer-events:none}
+.category-placeholder:after{content:'PHOTO WILL BE ADDED';position:absolute;left:10px;bottom:10px;color:#70818a;font-size:7px;letter-spacing:1.5px}
+.home-categories button>span:not(.category-placeholder){z-index:2}
+.photo-placeholder{width:100%;height:100%;display:grid;place-items:center;background:linear-gradient(145deg,#15212a,#0d1217);color:#6e8995;font-size:9px;letter-spacing:2px}
+.cart-photo-placeholder{width:62px;height:62px;display:grid;place-items:center;background:#101a20;color:#6e8995;font-size:7px}
+.modal-box>img[hidden]{display:none}
+@media(max-width:1000px){.home-categories{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){.home-categories{grid-template-columns:repeat(2,minmax(0,1fr))}.home-categories button{min-height:205px}}
