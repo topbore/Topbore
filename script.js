@@ -89,7 +89,7 @@ function renderProducts(){
   grid.innerHTML=items.map((p,i)=>`
     <article class="product-card">
       <button class="photo" data-view="${i}">
-        <img src="${p[1]}" alt="TOPBORE ${p[0]} ${p[2]}" loading="lazy" decoding="async">
+        ${p[1] ? `<img src="${p[1]}" alt="TOPBORE ${p[0]} ${p[2]}" loading="lazy" decoding="async">` : '<span class="photo-placeholder">PHOTO COMING SOON</span>'}
         <span>VIEW PRODUCT ↗</span>
       </button>
       <div class="product-info">
@@ -116,9 +116,7 @@ function openCategory(name){
   $('#emptyCategory').hidden=hasProducts;
 
   if(hasProducts)renderProducts();
-  if(items.length && items.every(p=>!p[1])) {
-    grid.innerHTML = '<p class="empty-category">Designs for this collection will be added soon. Contact TOPBORE for custom enquiries.</p>';
-  }
+  
 
   panel.scrollIntoView({behavior:'smooth',block:'start'});
 }
@@ -138,7 +136,7 @@ function drawCart(){
   $('#cartItems').innerHTML=cart.length
     ?cart.map((p,i)=>`
       <div class="cart-row">
-        <img src="${p[1]}" alt="" loading="lazy" decoding="async">
+        ${p[1] ? `<img src="${p[1]}" alt="" loading="lazy" decoding="async">` : '<span class="cart-photo-placeholder">TOPBORE</span>'}
         <div>
           <strong>${p[0]}</strong>
           <small>${p[2]} / TOPBORE</small>
@@ -168,7 +166,8 @@ function add(i){
 
 function show(i){
   current=i;
-  $('#modalImg').src=items[i][1];
+  $('#modalImg').hidden=!items[i][1];
+  if(items[i][1]) $('#modalImg').src=items[i][1];
   $('#modalName').textContent=items[i][0];
   $('#modalCode').textContent=items[i][2]+' / '+String(i+1).padStart(2,'0');
   $('#modal').classList.add('open');
