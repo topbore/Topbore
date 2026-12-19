@@ -184,3 +184,7 @@
 @media(max-width:650px){
   .hero-photo-banner .hero-slide-image{width:100%;height:auto}
 }
+
+.hero-photo-banner .hero-slides{min-height:clamp(360px,55vw,650px)}
+.hero-photo-banner .hero-slide{min-height:clamp(360px,55vw,650px);background:#0b0d0f}
+.hero-photo-banner .hero-slide-image[hidden]{display:none!important}
