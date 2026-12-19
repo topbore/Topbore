@@ -33,6 +33,15 @@ const collections = {
     ['Match Ball Design 09','match-09.png','MATCH BALL'],
     ['Match Ball Design 10','match-10.png','MATCH BALL'],
     ['Match Ball Design 11','match-11.png','MATCH BALL']
+  ],
+
+  'Training Balls': [
+    ['Training Ball Design 01','training-01.png','TRAINING BALL'],
+    ['Training Ball Design 02','training-02.png','TRAINING BALL'],
+    ['Training Ball Design 03','training-03.png','TRAINING BALL'],
+    ['Training Ball Design 04','training-04.png','TRAINING BALL'],
+    ['Training Ball Design 05','training-05.png','TRAINING BALL'],
+    ['Training Ball Design 06','training-06.png','TRAINING BALL']
   ]
 };
 
