@@ -44,6 +44,21 @@ const collections = {
     ['Training Ball Design 06','training-06.png','TRAINING BALL']
   ],
 
+  '12-Panel Footballs': [
+    ['12-Panel Football Design 01','','12-PANEL FOOTBALL'],
+    ['12-Panel Football Design 02','','12-PANEL FOOTBALL'],
+    ['12-Panel Football Design 03','','12-PANEL FOOTBALL']
+  ],
+  'Basketballs': [
+    ['Basketball Design 01','','BASKETBALL'],
+    ['Basketball Design 02','','BASKETBALL'],
+    ['Basketball Design 03','','BASKETBALL']
+  ],
+  'Mini Balls': [
+    ['Mini Ball Design 01','','MINI BALL'],
+    ['Mini Ball Design 02','','MINI BALL'],
+    ['Mini Ball Design 03','','MINI BALL']
+  ],
   'American Footballs': [
     ['American Football Design 01','american-01.png','AMERICAN FOOTBALL'],
     ['American Football Design 02','american-02.png','AMERICAN FOOTBALL'],
@@ -55,10 +70,10 @@ const collections = {
   ]
 };
 
-const heroSlides=Array.from({length:9},(_,i)=>`hero-ball-${String(i+1).padStart(2,'0')}.png`);
+const heroSlides=[1,2,3,4];
 
 let items=collections['Volleyballs'];
-let cart=[],current=0,activeCategory='Volleyballs',slide=2;
+let cart=[],current=0,activeCategory='Volleyballs',slide=0;
 
 const $=s=>document.querySelector(s);
 const grid=$('#productsGrid'),panel=$('#collectionPanel');
@@ -74,7 +89,7 @@ function renderProducts(){
   grid.innerHTML=items.map((p,i)=>`
     <article class="product-card">
       <button class="photo" data-view="${i}">
-        <img src="${p[1]}" alt="TOPBORE ${p[0]} ${p[2]}">
+        <img src="${p[1]}" alt="TOPBORE ${p[0]} ${p[2]}" loading="lazy" decoding="async">
         <span>VIEW PRODUCT ↗</span>
       </button>
       <div class="product-info">
@@ -101,6 +116,9 @@ function openCategory(name){
   $('#emptyCategory').hidden=hasProducts;
 
   if(hasProducts)renderProducts();
+  if(items.length && items.every(p=>!p[1])) {
+    grid.innerHTML = '<p class="empty-category">Designs for this collection will be added soon. Contact TOPBORE for custom enquiries.</p>';
+  }
 
   panel.scrollIntoView({behavior:'smooth',block:'start'});
 }
@@ -120,7 +138,7 @@ function drawCart(){
   $('#cartItems').innerHTML=cart.length
     ?cart.map((p,i)=>`
       <div class="cart-row">
-        <img src="${p[1]}" alt="">
+        <img src="${p[1]}" alt="" loading="lazy" decoding="async">
         <div>
           <strong>${p[0]}</strong>
           <small>${p[2]} / TOPBORE</small>
@@ -185,6 +203,19 @@ $('#cartItems').onclick=e=>{
   }
 };
 
+function buildEnquiryMessage(){
+  const list=cart.map((p,i)=>`${i+1}. ${p[0]} (${p[2]})`).join('\\n');
+  const note=$('#notes').value.trim();
+  return `Hello TOPBORE, I would like to enquire about:\\n\\n${list}\\n\\n${note?'Requirements: '+note+'\\n\\n':''}Please share pricing, specifications and order details.`;
+}
+
+$('#emailOrder').onclick=()=>{
+  if(!cart.length){notify('Add a product to your enquiry first');return;}
+  const subject=encodeURIComponent('TOPBORE Product Enquiry');
+  const body=encodeURIComponent(buildEnquiryMessage());
+  window.location.href='mailto:hamidgoundal91@gmail.com?subject='+subject+'&body='+body;
+};
+
 $('#sendOrder').onclick=()=>{
   if(!cart.length){
     notify('Add a product to your enquiry first');
@@ -208,18 +239,12 @@ $('#nav').querySelectorAll('a').forEach(a=>
 $('#year').textContent=new Date().getFullYear();
 
 function nextHero(){
-  const img=$('#heroBall');
-  if(!img)return;
-
-  slide=(slide+1)%heroSlides.length;
-  img.classList.add('changing');
-
-  setTimeout(()=>{
-    img.src=heroSlides[slide];
-    img.onload=()=>img.classList.remove('changing');
-  },420);
+  const slides=document.querySelectorAll('.hero-slide');
+  if(!slides.length)return;
+  slides[slide].classList.remove('active');
+  slide=(slide+1)%slides.length;
+  slides[slide].classList.add('active');
 }
-
 setInterval(nextHero,4200);
 
 document.addEventListener('keydown',e=>{
