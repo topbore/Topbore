@@ -117,3 +117,70 @@
 .home-categories button>small,.home-categories button>b,.home-categories button>span{position:relative;z-index:2}
 .home-categories button:after{display:none!important}
 @media(max-width:650px){.hero-slide-image{padding:35px 14px 38px}.hero-slide strong{font-size:clamp(27px,7vw,38px)}.home-categories button img.category-image{opacity:.3}}
+
+
+/* TOPBORE full-width home banner: keep the complete photo visible */
+.hero.hero-photo-banner{
+  display:block;
+  width:100%;
+  height:auto;
+  min-height:0;
+  max-height:none;
+  padding:0;
+  overflow:hidden;
+  background:#0b0d0f;
+}
+.hero-photo-banner .hero-visual{
+  display:block;
+  width:100%;
+  min-height:0;
+  height:auto;
+  margin:0;
+}
+.hero-photo-banner .hero-slides{
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:auto;
+  min-height:0;
+  max-height:none;
+  border:0;
+  overflow:hidden;
+  background:#0b0d0f;
+}
+.hero-photo-banner .hero-slide{
+  display:block;
+  position:relative;
+  inset:auto;
+  width:100%;
+  height:auto;
+  min-height:0;
+  padding:0;
+  opacity:1;
+  transform:none;
+  overflow:hidden;
+}
+.hero-photo-banner .hero-slide:after{display:none}
+.hero-photo-banner .hero-slide-image{
+  display:block;
+  position:static;
+  width:100%;
+  height:auto;
+  max-height:none;
+  object-fit:contain;
+  object-position:center;
+  padding:0;
+  filter:none;
+}
+.hero-photo-banner .hero-copy,
+.hero-photo-banner .hero-foot,
+.hero-photo-banner .hero-tag{display:none!important}
+.brand img,.footer-top img{
+  display:block;
+  object-fit:contain;
+  object-position:left center;
+  filter:none!important;
+}
+@media(max-width:650px){
+  .hero-photo-banner .hero-slide-image{width:100%;height:auto}
+}
