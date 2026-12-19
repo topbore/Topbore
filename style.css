@@ -66,3 +66,25 @@
 @keyframes heroDrift{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 @media(max-width:650px){.video-placeholder{position:relative;right:auto;bottom:auto;width:190px;opacity:1;align-self:center;margin:28px auto 0}.custom{flex-wrap:wrap;gap:18px}.ticker-track span{font-size:16px}.hero-ball{animation:none}}
 @media(prefers-reduced-motion:reduce){.ticker-track,.hero-ball{animation:none!important}}
+
+/* TOPBORE refresh: exact logo, blank image placeholders and responsive collections */
+.brand img,.footer-top img{filter:none!important;object-fit:contain}
+.home-categories{grid-template-columns:repeat(4,minmax(0,1fr))}
+.home-categories button{min-height:250px}
+.home-categories button img{display:none!important}
+.category-placeholder{position:absolute;inset:46px 16px 38px;border:1px solid #12b8ed20;border-radius:4px;background:linear-gradient(135deg,#ffffff04,#12b8ed06);pointer-events:none}
+.category-placeholder:after{content:'IMAGE SPACE';position:absolute;left:12px;bottom:12px;color:#6f828c;font-size:7px;letter-spacing:2px}
+.hero-visual{min-height:420px}
+.hero-slides{position:relative;width:min(100%,510px);height:330px;border:1px solid #ffffff20;background:linear-gradient(145deg,#14212a,#0b1116);overflow:hidden}
+.hero-slides:before{content:'';position:absolute;inset:14px;border:1px solid #12b8ed24}
+.hero-slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:28px;opacity:0;transform:translateX(18px);transition:opacity .6s ease,transform .6s ease}
+.hero-slide.active{opacity:1;transform:none}
+.hero-slide small{font-size:8px;letter-spacing:2.4px;color:var(--lime)}
+.hero-slide strong{font:800 clamp(30px,4vw,54px)/.95 var(--display);letter-spacing:1px}
+.hero-slide strong span{color:var(--lime)}
+.hero-tag{display:none}
+.enquiry-actions{display:grid;gap:10px}
+.email-order{background:transparent!important;color:var(--white)!important;border:1px solid var(--lime)!important;justify-content:center}
+.email-order:hover{background:var(--lime)!important;color:#111!important}
+@media(max-width:1000px){.home-categories{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){.home-categories{grid-template-columns:repeat(2,minmax(0,1fr))}.home-categories button{min-height:205px}.hero-slides{height:260px}.hero-visual{min-height:280px}}
