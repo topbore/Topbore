@@ -19,6 +19,20 @@ const collections = {
     ['Futsal Design 04','futsal-04.web.png','FUTSAL'],
     ['Futsal Design 05','futsal-05.web.png','FUTSAL'],
     ['Futsal Design 06','futsal-06.web.png','FUTSAL']
+  ],
+
+  'Match Balls': [
+    ['Match Ball Design 01','match-01.png','MATCH BALL'],
+    ['Match Ball Design 02','match-02.png','MATCH BALL'],
+    ['Match Ball Design 03','match-03.png','MATCH BALL'],
+    ['Match Ball Design 04','match-04.png','MATCH BALL'],
+    ['Match Ball Design 05','match-05.png','MATCH BALL'],
+    ['Match Ball Design 06','match-06.png','MATCH BALL'],
+    ['Match Ball Design 07','match-07.png','MATCH BALL'],
+    ['Match Ball Design 08','match-08.png','MATCH BALL'],
+    ['Match Ball Design 09','match-09.png','MATCH BALL'],
+    ['Match Ball Design 10','match-10.png','MATCH BALL'],
+    ['Match Ball Design 11','match-11.png','MATCH BALL']
   ]
 };
 
