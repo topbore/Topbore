@@ -239,7 +239,7 @@ $('#year').textContent=new Date().getFullYear();
 
 function nextHero(){
   const slides=document.querySelectorAll('.hero-slide');
-  if(!slides.length)return;
+  if(slides.length<2)return;
   slides[slide].classList.remove('active');
   slide=(slide+1)%slides.length;
   slides[slide].classList.add('active');
