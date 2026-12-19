@@ -78,6 +78,9 @@ let cart=[],current=0,activeCategory='Volleyballs',slide=0;
 const $=s=>document.querySelector(s);
 const grid=$('#productsGrid'),panel=$('#collectionPanel');
 
+const heroBannerImage=document.querySelector('.hero-slide-image');
+if(heroBannerImage)heroBannerImage.addEventListener('error',()=>{heroBannerImage.hidden=true;});
+
 function notify(t){
   const el=$('#toast');
   el.textContent=t;
