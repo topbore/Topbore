@@ -55,9 +55,13 @@ const collections = {
     ['12-Panel Football Design 08','12panel-08.png','12-PANEL FOOTBALL']
   ],
   'Basketballs': [
-    ['Basketball Design 01','','BASKETBALL'],
-    ['Basketball Design 02','','BASKETBALL'],
-    ['Basketball Design 03','','BASKETBALL']
+    ['Basketball Design 01','basketball-01.png','BASKETBALL'],
+    ['Basketball Design 02','basketball-02.png','BASKETBALL'],
+    ['Basketball Design 03','basketball-03.png','BASKETBALL'],
+    ['Basketball Design 04','basketball-04.png','BASKETBALL'],
+    ['Basketball Design 05','basketball-05.png','BASKETBALL'],
+    ['Basketball Design 06','basketball-06.png','BASKETBALL'],
+    ['Basketball Design 07','basketball-07.png','BASKETBALL']
   ],
   'Mini Balls': [
     ['Mini Ball Design 01','','MINI BALL'],
