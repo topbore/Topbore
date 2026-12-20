@@ -64,9 +64,9 @@ const collections = {
     ['Basketball Design 07','basketball-07.png','BASKETBALL']
   ],
   'Mini Balls': [
-    ['Mini Ball Design 01','','MINI BALL'],
-    ['Mini Ball Design 02','','MINI BALL'],
-    ['Mini Ball Design 03','','MINI BALL']
+    ['Mini Ball Design 01','miniball-01.png','MINI BALL'],
+    ['Mini Ball Design 02','miniball-02.png','MINI BALL'],
+    ['Mini Ball Design 03','miniball-03.png','MINI BALL']
   ],
   'American Footballs': [
     ['American Football Design 01','american-01.png','AMERICAN FOOTBALL'],
