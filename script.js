@@ -75,7 +75,13 @@ const collections = {
     ['American Football Design 04','american-04.png','AMERICAN FOOTBALL'],
     ['American Football Design 05','american-05.png','AMERICAN FOOTBALL'],
     ['American Football Design 06','american-06.png','AMERICAN FOOTBALL'],
-    ['American Football Design 07','american-07.png','AMERICAN FOOTBALL']
+    ['American Football Design 07','american-07.png','AMERICAN FOOTBALL'],
+    ['American Football Design 08','american-8.png','AMERICAN FOOTBALL'],
+    ['American Football Design 09','american-9.png','AMERICAN FOOTBALL'],
+    ['American Football Design 10','american-10.png','AMERICAN FOOTBALL'],
+    ['American Football Design 11','american-11.png','AMERICAN FOOTBALL'],
+    ['American Football Design 12','american-12.png','AMERICAN FOOTBALL'],
+    ['American Football Design 13','american-13.png','AMERICAN FOOTBALL']
   ]
 };
 
