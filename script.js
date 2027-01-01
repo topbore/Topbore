@@ -244,7 +244,7 @@ $('#sendOrder').onclick=()=>{
 
   const msg=`Hello TOPBORE, I would like to enquire about:\n\n${list}\n\n${note?'Requirements: '+note+'\n\n':''}Please share pricing, specifications and order details.`;
 
-  window.open('https://wa.me/923707261160?text='+encodeURIComponent(msg),'_blank','noopener');
+  window.open('https://wa.me/923066890831?text='+encodeURIComponent(msg),'_blank','noopener');
 };
 
 $('.menu').onclick=()=>$('#nav').classList.toggle('open');
