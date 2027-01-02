@@ -9,7 +9,8 @@ const collections = {
     ['Pulse Red','volleyball-06.webp','VOLLEYBALL'],
     ['Thermo Motion','volleyball-07.webp','VOLLEYBALL'],
     ['Skyline','volleyball-08.webp','VOLLEYBALL'],
-    ['Neon Edge','volleyball-09.webp','VOLLEYBALL']
+    ['Neon Edge','volleyball-09.webp','VOLLEYBALL'],
+    ['Volleyball Design 10','volleyball-10.web.png','VOLLEYBALL']
   ],
 
   'Futsal Balls': [
